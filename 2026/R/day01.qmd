@@ -1,0 +1,62 @@
+---
+title: "Day 1"
+date: 2026-12-01
+author:
+  name: https://adventofcode.com/2026/day/01
+  url: https://adventofcode.com/2026/day/01
+---
+
+## Setup
+
+Import libraries:
+
+```{r setup}
+
+library(tidyverse)
+
+```
+
+Read text input from file:
+
+```{r}
+
+input <- scan("../input/day01.txt", what = integer(), quiet = TRUE)
+
+```
+
+## Part 1
+
+Identify the 3 most common IDs in a list, then take their product:
+
+```{r}
+
+input |> 
+  enframe(value = "id", name = NULL) |> 
+  count(id) |> 
+  slice_max(n = 3, order_by = n) |> 
+  pull(id) |> 
+  prod()
+
+```
+
+## Part 2
+
+Repeat, but with the 3 least common IDs instead:
+
+```{r}
+
+input |> 
+  enframe(value = "id", name = NULL) |> 
+  count(id) |> 
+  slice_min(n = 3, order_by = n) |> 
+  pull(id) |> 
+  prod()
+
+```
+
+
+
+
+
+
+

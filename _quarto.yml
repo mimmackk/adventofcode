@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  execute-dir: project
 
 subtitle: "Advent of Code: Worked Solutions"
 published-title: "Puzzle Date"
@@ -14,6 +15,8 @@ website:
     search: false
     collapse-level: 1
     contents:
+    - section: "2026"
+      contents: 2026/R/*
     - section: "2025"
       contents: 2025/R/*
     - section: "2024"

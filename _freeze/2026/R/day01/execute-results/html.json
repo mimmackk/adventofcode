@@ -1,0 +1,15 @@
+{
+  "hash": "b3e088dd43900e6d7dd3f97fa599befb",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Day 1\"\ndate: 2026-12-01\nauthor:\n  name: https://adventofcode.com/2026/day/01\n  url: https://adventofcode.com/2026/day/01\n---\n\n\n\n\n## Setup\n\nImport libraries:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(tidyverse)\n```\n:::\n\n\n\n\nRead text input from file:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ninput <- scan(\"../input/day01.txt\", what = integer(), quiet = TRUE)\n```\n:::\n\n\n\n\n## Part 1\n\nIdentify the 3 most common IDs in a list, then take their product:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ninput |> \n  enframe(value = \"id\", name = NULL) |> \n  count(id) |> \n  slice_max(n = 3, order_by = n) |> \n  pull(id) |> \n  prod()\n```\n:::\n\n\n\n\n## Part 2\n\nRepeat, but with the 3 least common IDs instead:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ninput |> \n  enframe(value = \"id\", name = NULL) |> \n  count(id) |> \n  slice_min(n = 3, order_by = n) |> \n  pull(id) |> \n  prod()\n```\n:::\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
