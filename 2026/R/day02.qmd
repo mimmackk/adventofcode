@@ -1,0 +1,127 @@
+---
+title: "Day 2"
+date: 2026-12-02
+author:
+  name: https://adventofcode.com/2026/day/02
+  url: https://adventofcode.com/2026/day/02
+---
+
+## Setup
+
+Import libraries:
+
+```{r setup}
+
+library(tidyverse)
+
+```
+
+Read text input from file:
+
+```{r}
+
+input <- read_lines("../input/day02.txt") |> 
+  str_split_1("")
+
+```
+
+
+## Part 1
+
+Define the base sequence of letters to loop over:
+
+```{r}
+
+loopvec <- c("r", "o", "y", "g", "b", "v")
+modulus <- length(loopvec)
+
+```
+
+Define a function that iterates through each step of the program, computing the distance via modulo operations and storing the distance traveled at each step:
+
+```{r}
+
+dist <- function(input) {
+  
+  program <- match(input, loopvec) - 1
+  
+  cur_idx <- 0
+  traveled <- 0
+  
+  for (nxt_idx in program) {
+    traveled <- traveled + if_else(
+      nxt_idx == cur_idx, 
+      modulus, 
+      (nxt_idx - cur_idx) %% modulus
+    )
+    cur_idx <- nxt_idx
+  }
+  
+  traveled
+}
+
+```
+
+Run on input:
+
+```{r}
+
+dist(input)
+
+```
+
+## Part 2
+
+For each letter in the `roygbv` sequence, create a list of its ranked next best letters by maximum distance:
+
+```{r}
+
+next_best <- 1:modulus |> 
+  set_names(loopvec) |> 
+  imap(\(idx, letter) {
+    loopvec[(idx - 1:modulus) %% modulus + 1]
+  })
+
+```
+
+Condense input to counts of each letter:
+
+```{r}
+
+counts <- tibble(input) |> 
+  count(input) |> 
+  deframe()
+
+```
+
+Starting on `r`, sort the program input by its next best letter:
+
+```{r}
+
+cur <- 'r'
+sorted <- c()
+
+while (length(counts) >= 1) {
+  for (nxt in next_best[[cur]]) {
+    if (nxt %in% names(counts)) {
+      sorted <- c(sorted, rep(nxt, counts[nxt]))
+      counts <- discard_at(counts, nxt)
+      cur <- nxt
+      break
+    }
+  }
+}
+
+```
+
+Get the total travel distance for the final, sorted program:
+
+```{r}
+
+dist(sorted)
+
+```
+
+
+
+

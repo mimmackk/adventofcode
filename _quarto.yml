@@ -1,7 +1,6 @@
 project:
   type: website
   output-dir: docs
-  execute-dir: project
 
 subtitle: "Advent of Code: Worked Solutions"
 published-title: "Puzzle Date"

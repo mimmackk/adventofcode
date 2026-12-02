@@ -1,0 +1,15 @@
+{
+  "hash": "20f48f07f036a5421a9c731c2d6bd499",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Day 2\"\ndate: 2026-12-02\nauthor:\n  name: https://adventofcode.com/2026/day/02\n  url: https://adventofcode.com/2026/day/02\n---\n\n\n\n\n## Setup\n\nImport libraries:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(tidyverse)\n```\n:::\n\n\n\n\nRead text input from file:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ninput <- read_lines(\"../input/day02.txt\") |> \n  str_split_1(\"\")\n```\n:::\n\n\n\n\n\n## Part 1\n\nDefine the base sequence of letters to loop over:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nloopvec <- c(\"r\", \"o\", \"y\", \"g\", \"b\", \"v\")\nmodulus <- length(loopvec)\n```\n:::\n\n\n\n\nDefine a function that iterates through each step of the program, computing the distance via modulo operations and storing the distance traveled at each step:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ndist <- function(input) {\n  \n  program <- match(input, loopvec) - 1\n  \n  cur_idx <- 0\n  traveled <- 0\n  \n  for (nxt_idx in program) {\n    traveled <- traveled + if_else(\n      nxt_idx == cur_idx, \n      modulus, \n      (nxt_idx - cur_idx) %% modulus\n    )\n    cur_idx <- nxt_idx\n  }\n  \n  traveled\n}\n```\n:::\n\n\n\n\nRun on input:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ndist(input)\n```\n:::\n\n\n\n\n## Part 2\n\nFor each letter in the `roygbv` sequence, create a list of its ranked next best letters by maximum distance:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nnext_best <- 1:modulus |> \n  set_names(loopvec) |> \n  imap(\\(idx, letter) {\n    loopvec[(idx - 1:modulus) %% modulus + 1]\n  })\n```\n:::\n\n\n\n\nCondense input to counts of each letter:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncounts <- tibble(input) |> \n  count(input) |> \n  deframe()\n```\n:::\n\n\n\n\nStarting on `r`, sort the program input by its next best letter:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncur <- 'r'\nsorted <- c()\n\nwhile (length(counts) >= 1) {\n  for (nxt in next_best[[cur]]) {\n    if (nxt %in% names(counts)) {\n      sorted <- c(sorted, rep(nxt, counts[nxt]))\n      counts <- discard_at(counts, nxt)\n      cur <- nxt\n      break\n    }\n  }\n}\n```\n:::\n\n\n\n\nGet the total travel distance for the final, sorted program:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ndist(sorted)\n```\n:::\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
