@@ -1089,50 +1089,6 @@
     ]
   },
   {
-    "objectID": "2019/R/day01.html",
-    "href": "2019/R/day01.html",
-    "title": "Day 1",
-    "section": "",
-    "text": "Import libraries:\n\nlibrary(tidyverse)\n\nRead text input from file:\n\ninput &lt;- read_lines(\"../input/day01.txt\") |&gt; \n  parse_number()",
-    "crumbs": [
-      "2019",
-      "Day 1"
-    ]
-  },
-  {
-    "objectID": "2019/R/day01.html#setup",
-    "href": "2019/R/day01.html#setup",
-    "title": "Day 1",
-    "section": "",
-    "text": "Import libraries:\n\nlibrary(tidyverse)\n\nRead text input from file:\n\ninput &lt;- read_lines(\"../input/day01.txt\") |&gt; \n  parse_number()",
-    "crumbs": [
-      "2019",
-      "Day 1"
-    ]
-  },
-  {
-    "objectID": "2019/R/day01.html#part-1",
-    "href": "2019/R/day01.html#part-1",
-    "title": "Day 1",
-    "section": "Part 1",
-    "text": "Part 1\nDefine the fuel function to compute the necessary fuel based on the mass:\n\nfuel &lt;- \\(mass) input %/% 3 - 2\n\nCompute the required fuel for each module and sum:\n\nsum(fuel(input))",
-    "crumbs": [
-      "2019",
-      "Day 1"
-    ]
-  },
-  {
-    "objectID": "2019/R/day01.html#part-2",
-    "href": "2019/R/day01.html#part-2",
-    "title": "Day 1",
-    "section": "Part 2",
-    "text": "Part 2\nRedefine the fuel calculation to always be nonnegative:\n\nfuel &lt;- \\(mass) pmax(mass %/% 3 - 2, 0)\n\nDefine a function that iteratively computes the fuel necessary for each module:\n\ntotal_fuel &lt;- function(input) {\n  \n  cur &lt;- fuel(input)\n  tot &lt;- cur\n  \n  repeat {\n  \n    prv &lt;- cur\n    cur &lt;- fuel(prv)\n    tot &lt;- tot + cur\n    \n    if (all(cur == 0))\n      break\n    \n  }\n  \n  tot\n  \n}\n\nRun on input:\n\nsum(total_fuel(input))",
-    "crumbs": [
-      "2019",
-      "Day 1"
-    ]
-  },
-  {
     "objectID": "helpers.html",
     "href": "helpers.html",
     "title": "Useful Packages & Helper Functions",
@@ -4929,39 +4885,6 @@
     "title": "Advent of Code: Worked Solutions",
     "section": "",
     "text": "Solutions in R to the Advent of Code – a yearly advent calendar of programming puzzles.\nConcepts include:\n\nText parsing (including regex)\nGraph traversal\nPathfinding\nBreadth-first and depth-first search\nMemoization\nOptimization\nBitwise arithmetic\nModular arithmetic"
-  },
-  {
-    "objectID": "2019/R/day02.html",
-    "href": "2019/R/day02.html",
-    "title": "Day 2",
-    "section": "",
-    "text": "Import libraries:\n\nlibrary(tidyverse)\n\nRead text input from file:\n\ninput &lt;- scan(\"../input/day02.txt\", sep = \",\", quiet = TRUE)",
-    "crumbs": [
-      "2019",
-      "Day 2"
-    ]
-  },
-  {
-    "objectID": "2019/R/day02.html#setup",
-    "href": "2019/R/day02.html#setup",
-    "title": "Day 2",
-    "section": "",
-    "text": "Import libraries:\n\nlibrary(tidyverse)\n\nRead text input from file:\n\ninput &lt;- scan(\"../input/day02.txt\", sep = \",\", quiet = TRUE)",
-    "crumbs": [
-      "2019",
-      "Day 2"
-    ]
-  },
-  {
-    "objectID": "2019/R/day02.html#part-1",
-    "href": "2019/R/day02.html#part-1",
-    "title": "Day 2",
-    "section": "Part 1",
-    "text": "Part 1",
-    "crumbs": [
-      "2019",
-      "Day 2"
-    ]
   },
   {
     "objectID": "2021/R/day10.html",
