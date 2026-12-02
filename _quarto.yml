@@ -26,6 +26,8 @@ website:
       contents: 2021/R/*
     - section: "2020"
       contents: 2020/R/*
+    - section: "2019"
+      contents: 2019/R/*
     - text: "Helper Functions"
       href: helpers.qmd
   page-navigation: true

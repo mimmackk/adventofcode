@@ -1,0 +1,15 @@
+{
+  "hash": "75c9ad36026b00b81da05b1f2f6783f4",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Day 2\"\ndate: 2019-12-02\nauthor:\n  name: https://adventofcode.com/2019/day/02\n  url: https://adventofcode.com/2019/day/02\n---\n\n\n\n\n## Setup\n\nImport libraries:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(tidyverse)\n```\n:::\n\n\n\n\nRead text input from file:\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\ninput <- scan(\"../input/day02.txt\", sep = \",\", quiet = TRUE)\n```\n:::\n\n\n\n\n## Part 1\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
