@@ -1,0 +1,128 @@
+---
+title: "Day 3"
+date: 2026-12-03
+author:
+  name: https://adventofcode.com/2026/day/03
+  url: https://adventofcode.com/2026/day/03
+---
+
+## Setup
+
+Import libraries:
+
+```{r setup}
+
+library(tidyverse)
+
+```
+
+Read text input from file into a matrix:
+
+```{r}
+
+input <- scan("../input/day03.txt", character(), quiet = TRUE) |> 
+  str_split("") |> 
+  reduce(rbind) |> 
+  unname()
+
+```
+
+## Part 1
+
+Define a function that iterates through each possible size of square, 2:n, and scans the matrix for squares of that size.
+
+```{r}
+
+count_squares <- function(mtx) {
+  
+  wmax <- ncol(mtx)
+  total <- 0
+  
+  for (w in 2:wmax) {
+    for (row in 1:(wmax - w + 1)) {
+      for (col in 1:(wmax - w + 1)) {
+        is_square <- all(mtx[c(row, row + w - 1), c(col, col + w - 1)] == "#")
+        total <- total + as.numeric(is_square)
+      }
+    }
+  }
+  
+  total
+}
+
+```
+
+Run on input:
+
+```{r}
+
+count_squares(input)
+
+```
+
+## Part 2
+
+Convert the graphic map to a list of tree coordinates:
+
+```{r}
+
+trees <- which(input == "#", arr.ind = TRUE) |> 
+  as_tibble() |> 
+  mutate(
+    id = row_number(), 
+    .before = everything()
+  )
+
+```
+
+Compute the distance between every pair of trees:
+
+```{r}
+
+distances <- cross_join(trees, trees, suffix = c("1", "2")) |> 
+  filter(id1 != id2) |> 
+  mutate(dist = round(sqrt((row2 - row1)^2 + (col2 - col1)^2), 4)) |> 
+  select(dist, id1, id2)
+
+```
+
+Perform a series of four self-joins to identify squares (sets of four vertices with equal edge distances and equal diagonals):
+
+```{r}
+
+squares <- distances |> 
+  # Get sets with equal edge distances
+  inner_join(distances, join_by(dist, x$id2 == y$id1), suffix = c("", ".3")) |> 
+  rename(id3 = id2.3) |> 
+  filter(id1 != id3) |> 
+  inner_join(distances, join_by(dist, x$id3 == y$id1), suffix = c("", ".4"))  |> 
+  rename(id4 = id2.4) |> 
+  filter(id2 != id4) |> 
+  inner_join(distances, join_by(dist, x$id4 == y$id1, x$id1 == y$id2)) |> 
+  # Filter to sets with equal diagonals
+  left_join(distances, join_by(x$id1 == y$id1, x$id3 == y$id2), suffix = c("", "1")) |> 
+  left_join(distances, join_by(x$id2 == y$id1, x$id4 == y$id2), suffix = c("", "2")) |> 
+  filter(dist1 == dist2) |>   
+  # Reduce to unique sets of IDs
+  mutate(
+    tree_ids = pmap_chr(lst(id1, id2, id3, id4), \(id1, id2, id3, id4) {
+      str_flatten(sort(c(id1, id2, id3, id4)), collapse = ",")
+    })
+  ) |> 
+  pull(tree_ids) |> 
+  unique()
+
+```
+
+Count total squares:
+
+```{r}
+
+length(squares)
+
+```
+
+
+
+
+
